@@ -27,10 +27,9 @@ const QUOTED_POOL = [
 const POST_URL = /^https:\/\/x\.com\/zmita_ta\/status\/(\d+)$/;
 const EXPECTED_COUNT = 4;
 
-// The output folder is made readable from the moment it exists, before any file
-// is written into it, and every file written into it is world-readable.
-mkdirSync(OUTPUT_DIR, { recursive: true, mode: 0o755 });
-chmodSync(OUTPUT_DIR, 0o755);
+// The output folder is left exactly as the environment provides it; only the
+// files written into it are made world-readable.
+mkdirSync(OUTPUT_DIR, { recursive: true });
 
 const errors = [];
 let posts = [];
